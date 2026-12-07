@@ -1,6 +1,6 @@
-main::after{content:"";position:absolute;inset:0;pointer-events:none;background:url('../public/assets/grain.svg');mix-blend-mode:multiply;opacity:.78}
 *{box-sizing:border-box}
-:root{--margin:clamp(22px,3.4vw,76px);--yellow:#fff000}
+body #plan:hover,body mark,body #inline textarea::selection,body ::selection{color:#000;background:#fff000}
+:root{--paper:#fff;--light:#fff;--margin:clamp(22px,3.4vw,76px);--yellow:#fff000}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
 body{background:var(--paper);color:var(--ink);font:16px/1.65 var(--type);word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em}
 button,a{color:inherit;cursor:pointer;font:inherit;letter-spacing:inherit}

@@ -50,7 +50,7 @@ function show(index) {
   preview=-1;
 }
 function paint() {
-  art.draw(view);
+  if(art.draw(view) && drag)schedule();
   pull.style.transform='translateX(calc(-50% + '+view.dx+'px)) translateY('+view.dy+'px)';
 }
 function reset() {
@@ -151,6 +151,10 @@ function move(x,y){
   drag.delta=Math.abs(x)>Math.abs(y)?x:-y;
   drag.dx=clamp(x,-reach(),reach());
   drag.dy=clamp(y,-main.clientHeight*.12,main.clientHeight*.13);
+  if(!reduced.matches){
+    const px=drag.id===null?drag.x:drag.x+drag.dx;
+    art.scatter(px,drag.map?drag.y+drag.dy:main.clientHeight*.553+drag.dy,drag.dx,drag.dy,drag.map);
+  }
   drag.samples.push({at:performance.now(),dx:drag.dx,dy:drag.dy});
   schedule();
 }
