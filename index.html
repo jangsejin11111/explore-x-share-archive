@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>뒷걸음질 리서치</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 22Q16 4 32 22' fill='none' stroke='%23131415'/%3E%3C/svg%3E">
+  <link rel="preload" href="./public/assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./src/theme.css">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <header>
+    <h1><svg class="knot" viewBox="0 0 62 38" aria-hidden="true">
+      <path d="M1 26C17 26 23 -5 37 6S14 43 12 29S51 -3 50 10S29 39 26 29S45 16 61 16"/>
+      <path d="M1 26C17 26 23 -5 37 6S14 43 12 29S51 -3 50 10S29 39 26 29S45 16 61 16"/>
+    </svg><span data-copy="title"></span></h1>
+    <button id="plan"><span data-copy="open"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M3 3H17V17"/></svg></button>
+  </header>
+  <main aria-busy="true" aria-label="당겨서 읽기">
+    <canvas id="ground" aria-hidden="true"></canvas>
+    <canvas id="braid" aria-hidden="true"></canvas>
+    <div id="passage">
+      <button id="sentence" aria-live="polite" aria-atomic="true"></button>
+      <div id="next" aria-hidden="true"></div>
+    </div>
+    <button id="pull" aria-describedby="keys" aria-keyshortcuts="ArrowLeft ArrowRight">
+      <svg viewBox="0 0 44 18" aria-hidden="true"><path d="M43 9H2M11 1 2 9l9 8"/></svg>
+      <span data-copy="tip"></span>
+      <svg viewBox="0 0 44 18" aria-hidden="true"><path d="M1 9H42M33 1 42 9l-9 8"/></svg>
+      <span id="echoes" aria-hidden="true"></span>
+    </button>
+    <span class="sr" id="keys" data-copy="keys"></span>
+  </main>
+  <dialog id="reader" aria-label="필드리서치 계획안">
+    <div class="bar"><select aria-label="읽을 문서 선택" id="documents"></select><b></b><button class="close" autofocus><span data-copy="close"></span></button></div>
+    <div class="document">
+      <article></article>
+    </div>
+  </dialog>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

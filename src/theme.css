@@ -1,0 +1,23 @@
+@font-face {
+  font-family: Pretendard;
+  src: url('../public/assets/fonts/PretendardVariable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --type: Pretendard, sans-serif;
+  --paper: #b8bec3;
+  --ink: #131415;
+  --accent: #101112;
+  --muted: #37393b;
+  --line: #85898d;
+  --light: #e6e8e9;
+  --contour: #777b7f;
+  --boundary: #393b3d;
+  font-family: var(--type);
+  accent-color: var(--ink);
+}
+button, input, select, option, textarea, dialog {font-family:var(--type)}
+::selection {background:var(--ink);color:white}
