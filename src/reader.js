@@ -1,6 +1,5 @@
 export function createReader(dialog) {
   const article=dialog.querySelector('article');
-  const picker=dialog.querySelector('select');
   let opener, tabs, copy, edits, fragment, targetId;
   let index=2;
 
@@ -44,9 +43,8 @@ export function createReader(dialog) {
     return table;
   }
   function render() {
-    const tab=tabs[index];
+    const tab=tabs[0];
     const modified=Object.keys(edits).some(k=>k.startsWith((index+1)+'-b'));
-    picker.value=String(index);
     dialog.querySelector('.bar b').textContent=modified?'편집본':'';
     article.replaceChildren();
     for(const block of tab.blocks) {
@@ -67,13 +65,13 @@ export function createReader(dialog) {
   }
   function read(button,excerpt,documentIndex=2,id) {
     opener=button;
-    index=documentIndex;
+    index=2;
     fragment=excerpt;
     targetId=id??excerpt?.sourceBlockId??button?.dataset.block;
     // The author can move a quote to another scene without editing the plan.
     if(excerpt && !id && index===2) {
       const text=excerpt.text.trim();
-      const matches=tabs[index].blocks.filter(b=>text && b.text?.includes(text));
+      const matches=tabs[0].blocks.filter(b=>text && b.text?.includes(text));
       if(matches.length===1) {
         targetId=matches[0].id;
         fragment={...excerpt,text};
@@ -84,16 +82,14 @@ export function createReader(dialog) {
     const target=document.getElementById(targetId);
     dialog.scrollTop=target?target.offsetTop-dialog.querySelector('.bar').offsetHeight-25:0;
   }
-  picker.onchange=()=>read(opener,null,Number(picker.value),'');
   dialog.addEventListener('close',()=>{
     article.querySelectorAll('iframe').forEach(frame=>frame.remove());
     opener?.focus({preventScroll:true});
   });
   read.update=(docs,text,changes)=>{
-    tabs=docs;
+    tabs=[docs[2]??docs[0]];
     copy=text;
     edits=changes;
-    picker.replaceChildren(...[2,1,0,3].map(i=>new Option(copy('doc'+i),i)));
     if(!dialog.open) return;
     const top=dialog.scrollTop;
     render();
